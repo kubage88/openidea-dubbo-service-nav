@@ -1,7 +1,7 @@
 id = "liteboy.dubbo-service-nav"
 name = "Dubbo Service Navigator"
 description = "在当前项目的 Java 源码中双向查找 Dubbo 服务提供者和消费者。"
-version = "0.1.2"
+version = "0.1.3"
 authors = ["liteboy"]
 license = "MIT"
 categories = ["frameworks", "tools"]
@@ -9,6 +9,7 @@ engines.openidea = "^1.26"
 wasm = "dist/plugin.wasm"
 icon = "icon.svg"
 description-file = "README.md"
+change-notes-file = "CHANGELOG.md"
 activation = ["on-command:*", "on-language:java"]
 
 [capabilities]
