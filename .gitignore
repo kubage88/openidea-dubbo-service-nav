@@ -1,0 +1,13 @@
+# Rust build output
+/target/
+
+# Plugin packages and signing keys
+*.oiplugin
+*.key
+*.pem
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

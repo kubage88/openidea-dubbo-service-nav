@@ -1,0 +1,67 @@
+id = "liteboy.dubbo-service-nav"
+name = "Dubbo Service Navigator"
+description = "在当前项目的 Java 源码中双向查找 Dubbo 服务提供者和消费者。"
+version = "0.1.0"
+authors = ["liteboy"]
+license = "MIT"
+categories = ["frameworks", "tools"]
+engines.openidea = "^1.26"
+wasm = "dist/plugin.wasm"
+icon = "icon.svg"
+description-file = "README.md"
+activation = ["on-command:*", "on-language:java"]
+
+[capabilities]
+required = ["project.read", "editor.read"]
+
+[capabilities.reasons]
+"project.read" = "在当前项目检索 Java 服务声明并校验目标位置。"
+"editor.read" = "读取当前文档和选区，定位并复核 Dubbo 声明。"
+
+[[contributes.providers]]
+kinds = ["gutter-actions"]
+languages = ["java"]
+
+[[contributes.markerIcons]]
+id = "consumer"
+icon = "icons/consumer.svg"
+
+[[contributes.markerIcons]]
+id = "provider"
+icon = "icons/provider.svg"
+
+[[contributes.commands]]
+id = "navigate"
+title = "Dubbo: 服务导航"
+
+[[contributes.commands]]
+id = "find-providers"
+title = "Dubbo: 查找服务提供者"
+
+[[contributes.commands]]
+id = "find-consumers"
+title = "Dubbo: 查找服务消费者"
+
+[[contributes.commands]]
+id = "reindex"
+title = "Dubbo: 重建索引"
+
+[[contributes.menus]]
+menu = "editor.title"
+command = "navigate"
+when = "editorLangId == java"
+
+[[contributes.menus]]
+menu = "editor.title"
+command = "find-providers"
+when = "editorLangId == java"
+
+[[contributes.menus]]
+menu = "editor.title"
+command = "find-consumers"
+when = "editorLangId == java"
+
+[[contributes.menus]]
+menu = "editor.title"
+command = "reindex"
+when = "editorLangId == java"
